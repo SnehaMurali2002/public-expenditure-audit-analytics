@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Project data and keys
+data/*.csv
+keys/
+*.json.key
+
+dbt/**/target/
+dbt/**/dbt_packages/
+dbt/**/logs/
