@@ -1,0 +1,11 @@
+name: audit_dbt
+version: "1.0.0"
+profile: audit_dbt
+model-paths: ["models"]
+
+models:
+  audit_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

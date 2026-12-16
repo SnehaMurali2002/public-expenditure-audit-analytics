@@ -1,0 +1,11 @@
+audit_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT', 'audit-analytics-516811') }}"
+      keyfile: "{{ env_var('BQ_KEYFILE', '../../keys/bq-key.json') }}"
+      dataset: analytics
+      location: asia-south1
+      threads: 4
