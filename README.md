@@ -43,15 +43,15 @@ Interactive features: slicers, cross-filtering, a hover tooltip page, and drill-
 
 ```mermaid
 flowchart LR
-    A[Python<br/>synthetic data] --> B[BigQuery<br/>raw tables]
-    B --> C[dbt<br/>staging + marts + tests]
-    C --> D[SQL audit rules<br/>payment_flags]
-    C --> E[Python<br/>risk score + Isolation Forest]
-    D --> F[Power BI]
+    A["Python: synthetic data"] --> B["BigQuery: raw tables"]
+    B --> C["dbt: staging, marts, tests"]
+    C --> D["SQL audit rules"]
+    C --> E["Python: risk score and Isolation Forest"]
+    D --> F["Power BI"]
     E --> F
-    D --> G[Tableau Public]
+    D --> G["Tableau Public"]
     E --> G
-    D --> H[Ask the Auditor<br/>Gemini + Streamlit]
+    D --> H["Ask the Auditor: Gemini and Streamlit"]
     E --> H
 ```
 
