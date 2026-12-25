@@ -31,6 +31,9 @@ Business meaning:
 - dim_vendor, dim_department, dim_date are descriptive tables. Join on vendor_id, dept_id,
   and fct_payments.payment_date = dim_date.date_day.
 Return only the SQL, nothing else. Only SELECT. Add LIMIT 50 unless the result is a short summary.
+
+
+IMPORTANT about payment_flags: it has one row per red flag, so the same payment_id can appear more than once. Never join fct_payments to payment_flags and then SUM(amount), because that counts a payment twice. For value at risk, first take unique flagged payments, for example: JOIN (SELECT DISTINCT payment_id FROM `__PROJECT__.__DATASET__.payment_flags`) f ON p.payment_id = f.payment_id. Value at risk = the SUM of amount over unique flagged payments, shown in crore (divide by 10000000). To count flagged payments, use COUNT(DISTINCT payment_id).
 """
 
 BLOCKED = ["insert", "update", "delete", "drop", "create", "alter", "merge", "truncate",
